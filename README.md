@@ -1,207 +1,129 @@
-# 🚗 Fleet Management System
+# Fleet Management System (Frontend)
 
-A modern full-stack Fleet Management System designed to monitor, manage, and optimize vehicle operations efficiently. This application provides real-time insights into vehicle status, driver management, trip tracking, and maintenance scheduling.
-
----
-
-## 📌 Overview
-
-The Fleet Management System helps organizations manage their transportation infrastructure by providing:
-
-* Real-time vehicle monitoring
-* Driver and trip management
-* Maintenance tracking
-* Data visualization through dashboards
-
-This project is built with a scalable architecture using modern web technologies.
+A modernized, full-stack Fleet Management System frontend built with **React 19**, **Vite 7**, **Tailwind CSS v4**, and **Leaflet / OpenStreetMap**. Features an enterprise-styled public overview homepage (`/`) and a zero-login operational console (`/app`) connected directly to a relational SQL REST API and Socket.IO telemetry engine.
 
 ---
 
-## 🚀 Features
+## Key Features
 
-### 🧑‍💼 Admin Dashboard
-
-* View all vehicles and their status
-* Monitor active/inactive vehicles
-* Assign drivers to vehicles
-* View trip history
-
-### 🚘 Vehicle Management
-
-* Add, update, delete vehicles
-* Track vehicle usage
-* Monitor fuel and maintenance logs
-
-### 👨‍✈️ Driver Management
-
-* Add and manage drivers
-* Assign vehicles
-* Track driver activity
-
-### 🗺️ Trip Tracking
-
-* Record trip details
-* Track routes (future scope: live tracking)
-* Maintain trip history
-
-### 🔔 Maintenance & Alerts
-
-* Schedule maintenance
-* Get alerts for service due
-* Track repair history
+- **Public Overview Homepage (`/`)** — Clean B2B fleet-operations website covering services, operational benefits, live platform preview, company overview, placeholder contact section, and clear **Explore the Platform** (guest) and **Log In** entry points.
+- **Technical Architecture (`/architecture`)** — Dedicated system design page documenting the relational database schema, verified stack, and GitHub repository links.
+- **Authorized Sign In (`/login`)** — Email/password login for administrator-provisioned accounts with show/hide password toggle, **Request Access** link to the inquiry form, and **Explore as Guest** access to `/app` (public self-registration is disabled).
+- **Operations Dashboard (`/app`)** — Real-time KPIs, vehicle/trip status distributions, overdue/upcoming service alerts, and recent operational activity computed from database records.
+- **Vehicle Registry (`/app/vehicles`)** — Search, filter by status/type, paginate, create/edit/delete vehicles with unique registration validation, inspect trip & maintenance history.
+- **Driver Roster (`/app/drivers`)** — Search, filter by availability, track license expiry warnings, view assigned vehicles and trip history.
+- **Trip Dispatch & Lifecycle (`/app/trips`)** — Schedule trips with vehicle & driver assignment, overlap conflict prevention, lifecycle transitions (`Scheduled → In Progress → Completed` / `Cancelled`), and actual distance/duration recording.
+- **Live Fleet Tracking (`/app/tracking`)** — Interactive Leaflet + OpenStreetMap view showing all fleet vehicles, active route polylines, click-to-inspect details, and controls for the **backend-controlled simulated GPS telemetry**.
+- **Maintenance Management (`/app/maintenance`)** — Track preventive services, repairs, vendor costs, overdue/upcoming service alerts, and automatic vehicle status synchronization.
+- **Reports & Analytics (`/app/reports`)** — Vehicle utilization, trip completion rates, maintenance spend breakdowns, distance travelled, driver performance, and CSV export.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-### Frontend
-
-* React.js
-* Tailwind CSS
-* Framer Motion (animations)
-* Three.js (for 3D UI enhancements)
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MongoDB Atlas
-
-### Tools & Deployment
-
-* Vercel (Frontend)
-* Render (Backend)
-* Git & GitHub
+- **Framework:** React 19 + Vite 7
+- **Routing:** React Router v7
+- **Styling:** Tailwind CSS v4
+- **Mapping:** Leaflet + React-Leaflet + OpenStreetMap
+- **HTTP & Real-Time:** Axios + Socket.IO Client
+- **Icons:** Lucide React
+- **Testing:** Vitest + React Testing Library + jsdom
 
 ---
 
-## 🧩 Project Structure
+## Project Structure
 
-```
-fleet-management/
-│
-├── frontend/        # React frontend
+```text
+fleet-frontend/
+├── public/
+├── src/
+│   ├── api/
+│   │   ├── client.js           # Axios instance & error normalizer
+│   │   └── fleetApi.js         # Typed REST endpoint wrappers
 │   ├── components/
+│   │   ├── charts/             # SVG donut & horizontal bar charts
+│   │   ├── layout/             # Responsive sidebar & header shell
+│   │   └── ui/                 # Reusable Button, Card, Modal, Badge, FormFields, Toast, etc.
 │   ├── pages/
-│   ├── assets/
-│
-├── backend/         # Node.js backend
-│   ├── routes/
-│   ├── controllers/
-│   ├── models/
-│   ├── middleware/
-│
-├── ai-service/      # (Optional AI microservice - FastAPI)
-│
-└── README.md
+│   │   ├── DashboardPage.jsx
+│   │   ├── VehiclesPage.jsx
+│   │   ├── DriversPage.jsx
+│   │   ├── TripsPage.jsx
+│   │   ├── TrackingPage.jsx
+│   │   ├── MaintenancePage.jsx
+│   │   └── ReportsPage.jsx
+│   ├── router/
+│   │   └── AppRouter.jsx
+│   ├── tests/
+│   │   ├── setup.js
+│   │   └── app.test.jsx
+│   ├── utils/
+│   │   └── formatters.js
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   └── socket.js
+├── .env.example
+├── vercel.json                 # SPA rewrite rule for Vercel
+└── package.json
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## Local Development Setup
 
-### 1️⃣ Clone the Repository
+### 1. Prerequisites
+- Node.js 20+ and npm 10+
+- Running instance of the [Fleet Management Backend](https://github.com/GIRICHANDAN125/Fleet-Management-)
 
-```bash
-git clone https://github.com/your-username/fleet-management.git
-cd fleet-management
-```
-
----
-
-### 2️⃣ Setup Backend
+### 2. Install & Configure
 
 ```bash
-cd backend
+git clone https://github.com/GIRICHANDAN125/fleet-frontend.git
+cd fleet-frontend
 npm install
-npm start
+cp .env.example .env
 ```
 
----
+Edit `.env` if your backend runs on a non-default port:
 
-### 3️⃣ Setup Frontend
+```env
+VITE_API_URL=http://localhost:5001
+VITE_SOCKET_URL=http://localhost:5001
+```
+
+### 3. Run Locally
 
 ```bash
-cd frontend
-npm install
 npm run dev
 ```
 
----
+Open `http://localhost:5173`.
 
-### 4️⃣ Environment Variables
+### 4. Test, Lint & Build
 
-Create a `.env` file in backend:
-
-```
-MONGO_URI=your_mongodb_connection
-PORT=5000
-JWT_SECRET=your_secret_key
+```bash
+npm test
+npm run lint
+npm run build
 ```
 
 ---
 
-## 🌐 API Endpoints (Sample)
+## Deployment (Vercel)
 
-| Method | Endpoint          | Description      |
-| ------ | ----------------- | ---------------- |
-| GET    | /api/vehicles     | Get all vehicles |
-| POST   | /api/vehicles     | Add new vehicle  |
-| PUT    | /api/vehicles/:id | Update vehicle   |
-| DELETE | /api/vehicles/:id | Delete vehicle   |
-
----
-
-## 🎨 UI Highlights
-
-* Smooth animations using Framer Motion
-* Responsive layout (mobile + desktop)
-* Modern dashboard design
-* Optional 3D elements using Three.js
+1. Import `GIRICHANDAN125/fleet-frontend` into Vercel.
+2. Framework preset: **Vite** (`npm run build`, output directory `dist`).
+3. Set Environment Variables in Vercel:
+   - `VITE_API_URL` → Your deployed backend URL (e.g., `https://your-fleet-api.onrender.com`)
+   - `VITE_SOCKET_URL` → Same backend URL
+4. `vercel.json` is already included to rewrite client-side routes to `/index.html`.
+5. Ensure the backend `CORS_ORIGINS` environment variable includes your Vercel deployment URL.
 
 ---
 
-## 🔮 Future Enhancements
+## Troubleshooting
 
-* 📍 Real-time GPS tracking (Google Maps / Mapbox)
-* 📊 Advanced analytics dashboard
-* 🤖 AI-based route optimization
-* 🔐 Role-based authentication system
-* 📱 Mobile app version
-
----
-
-## 📸 Screenshots
-
-(Add your project screenshots here)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-Feel free to fork the repo and submit a pull request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👨‍💻 Author
-
-**Chandu Giri**
-
-* Full Stack Developer
-* Passionate about building scalable web applications
-
----
-
-## ⭐ Show Your Support
-
-If you like this project, give it a ⭐ on GitHub!
+- **Network / CORS errors:** Verify `VITE_API_URL` does not end with `/api` or a trailing slash, and confirm the backend's `CORS_ORIGINS` includes your frontend origin.
+- **404 on page refresh:** Confirm `vercel.json` is present in the root of `fleet-frontend`.
+- **Map markers missing:** Confirm the backend is running and `/api/tracking` returns seeded vehicles with `location` coordinates.

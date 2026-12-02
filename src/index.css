@@ -1,1 +1,162 @@
 @import "tailwindcss";
+
+:root {
+  --navy-950: #0b192c;
+  --navy-900: #112240;
+  --surface-canvas: #f8fafc;
+  --surface-subtle: #f1f5f9;
+  --surface-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-primary: #1d4ed8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+/* =========================
+   Enterprise Motion System
+   ========================= */
+
+@keyframes heroFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawRoutePath {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes moveSimulatedMarker {
+  0% {
+    offset-distance: 8%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 92%;
+    opacity: 0;
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeSlide 520ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeSlide 520ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeSlide 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeSlide 580ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.animate-panel-in {
+  animation: panelReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-route-draw {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: drawRoutePath 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+}
+
+.simulated-route-dot {
+  offset-path: path("M 22 52 C 95 16, 155 68, 225 32 S 300 44, 342 22");
+  animation: moveSimulatedMarker 7s linear infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-panel-in,
+  .animate-route-draw,
+  .simulated-route-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .simulated-route-dot {
+    offset-distance: 52%;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

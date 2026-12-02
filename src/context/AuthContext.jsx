@@ -1,29 +1,71 @@
-import { createContext, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { AuthContext } from "./useAuth";
+import { TOKEN_STORAGE_KEY } from "../api/client";
+import { fleetApi } from "../api/fleetApi";
 
-export const AuthContext = createContext(null);
+export function AuthProvider({ children }) {
+  const [token, setToken] = useState(() =>
+    localStorage.getItem(TOKEN_STORAGE_KEY)
+  );
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(() =>
+    Boolean(localStorage.getItem(TOKEN_STORAGE_KEY))
+  );
 
-export const AuthProvider = ({ children }) => {
-  const [auth, setAuth] = useState(() => {
-    const stored = localStorage.getItem("fleet_auth");
-    return stored ? JSON.parse(stored) : { user: null, token: null };
-  });
+  useEffect(() => {
+    let active = true;
+    async function verifySession() {
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+      try {
+        const res = await fleetApi.authMe();
+        if (active) {
+          setUser(res.user);
+        }
+      } catch {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+        if (active) {
+          setToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    verifySession();
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
-  const login = (data) => {
-    const newAuth = { user: data.user, token: data.token };
-    setAuth(newAuth);
-    localStorage.setItem("fleet_auth", JSON.stringify(newAuth));
-  };
+  const login = useCallback(async ({ email, password }) => {
+    const res = await fleetApi.authLogin({ email, password });
+    localStorage.setItem(TOKEN_STORAGE_KEY, res.token);
+    setToken(res.token);
+    setUser(res.user);
+    return res.user;
+  }, []);
 
-  const logout = () => {
-    setAuth({ user: null, token: null });
-    localStorage.removeItem("fleet_auth");
-  };
+  const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    setToken(null);
+    setUser(null);
+  }, []);
 
   return (
     <AuthContext.Provider
-      value={{ user: auth.user, token: auth.token, login, logout }}
+      value={{
+        user,
+        token,
+        isAuthenticated: Boolean(user && token),
+        loading,
+        login,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
   );
-};
+}

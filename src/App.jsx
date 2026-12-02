@@ -1,7 +1,13 @@
 import AppRouter from "./router/AppRouter";
+import { ToastProvider } from "./components/ui/ToastContext";
+import { AuthProvider } from "./context/AuthContext";
 
-function App() {
-  return <AppRouter />;
+export default function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <AppRouter />
+      </ToastProvider>
+    </AuthProvider>
+  );
 }
-
-export default App;
